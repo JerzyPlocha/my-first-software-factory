@@ -18,9 +18,9 @@ Metrics are defined in [application-metrics.md](application-metrics.md) and answ
 ### 1.1.2.7 Capture from a diagram (part)
 Need: [1.1.2.7](#need-1.1.2.7). Command: [import-concept-graph](command-line-contract.md#import-concept-graph).
 - 1.1.2.7.1 After import, the app prints the schema as a list: each concept, relationship and question it recognized.
-- 1.1.2.7.2 Nothing the learner drew is lost or changed; anything the app adds comes on top.
+- 1.1.2.7.2 Everything that can be mapped is stored exactly as drawn; anything else is ignored.
 
 ### 1.1.2.6 Stability
 Need: [1.1.2.6](#need-1.1.2.6). Command: [import-concept-graph](command-line-contract.md#import-concept-graph).
 - 1.1.2.6.1 The schema is still there in a later, separate run.
-- 1.1.2.6.2 An arrow not connected at both ends rejects the whole import; nothing is stored.
+- 1.1.2.6.2 An arrow not connected at both ends is ignored; the rest of the diagram is still imported.

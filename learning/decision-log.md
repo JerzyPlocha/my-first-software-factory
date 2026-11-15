@@ -22,13 +22,17 @@ Related: [lessons-learned.md](lessons-learned.md) · roadmap: [my-factory/docs/R
 | <a id="decision-13"></a>decision-13 | 2026-11-13 | AI ban lifted: the factory chooses any technique within budgets per import (proposed $0.10 and 2 minutes); the learner's content is never removed or changed; the app may add | Human deciding "AI or not": keeps the human in the loop on method |
 | <a id="decision-14"></a>decision-14 | 2026-11-13 | The human evaluates the app's output for now; an independent evaluator comes later (roadmap step 9) | Trusting structure metrics alone: they can be gamed |
 | <a id="decision-15"></a>decision-15 | proposed | Each factory run builds from a tagged spec into its own workspace, with its own run record | Building in the shared `information-to-knowledge-schema-mapper/src/`: runs overwrite each other |
+| <a id="decision-16"></a>decision-16 | 2026-11-15 | The v0 mapper is a mirror: it maps whatever the rules can map, silently ignores the rest (for example a loose arrow), and adds nothing of its own. Validation, gap reports and additions come in later iterations. Narrows decision-13's "may add" for v0; the technique stays free | Ghostwriter (fills gaps with a model: takes the learner's own generation work, may invent wrong content); tutor (adds questions at gaps: kept in the backlog as template questions); rejecting incomplete diagrams (strict input) |
+| <a id="decision-17"></a>decision-17 | 2026-11-15 | Names never mix the two domains: `software-factory-principle-N` for how the factory is built, `learning-schema-...` for the learner's knowledge (concept, proposition, linking phrase, question) | One word "concept" for both: it confused the two |
+| <a id="decision-18"></a>decision-18 | 2026-11-15 | Jurek decides needs, metrics, thresholds and budgets; technical formats are decided by the assistant or the factory | Jurek deciding output layouts: keeps the human in technical details |
 
 ## Journal
 
 - **2026-11-08**: folders created; setup script `write.sh` filled the first files (including the "No LLM calls" line).
-- **2026-11-09**: one repository; root `.gitignore`; roadmap rewritten; `concept-reviewer` agent added; `just` installed.
+- **2026-11-09**: one repository; root `.gitignore`; roadmap rewritten; `software-factory-principle-reviewer` agent added; `just` installed.
 - **2026-11-10**: `gh` installed; first pull request opened; Pi explained and installed (1.5.2).
 - **2026-11-11**: mapper spec redesigned around draw.io; metrics in two families; links between specs; tag `mapper-v0-specification`.
 - **2026-11-12**: OpenRouter account and key; roadmap step 1 done (one call through Pi, $0.000414); nested exam project moved out.
 - **2026-11-13**: tokens-and-embeddings diagrams (original, v-3, story, combined); contract rules 6–8; flashcards out; AI ban lifted.
 - **2026-11-14**: roadmap step 2 done (SSSF demo, after the `models.json` fix); learning files written.
+- **2026-11-15**: v0 mapper becomes a mirror (decision-16); principles and learning terms renamed apart (decision-17); learning-schema vocabulary added to the mapper's `AGENTS.md`.

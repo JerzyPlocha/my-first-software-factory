@@ -1,7 +1,7 @@
 # Self-check questions
 
 Answer each question from memory first, in your own words. Only then open the answer.
-Related: [fundamental-concepts.md](fundamental-concepts.md) · [lessons-learned.md](lessons-learned.md)
+Related: [software-factory-fundamentals.md](software-factory-fundamentals.md) · [lessons-learned.md](lessons-learned.md)
 
 ### question-1 · Why did "reply with a one-line summary" cost three times as many tokens as "list the top-level directories"?
 <details><summary>Answer</summary>
@@ -65,8 +65,8 @@ and stores from it: concepts, relationships and questions. Application metrics a
 <details><summary>Answer</summary>
 
 SSSF's typed result that every agent must return: `status` (success or fail), `summary`, `artifacts`,
-`notes_for_next_agent`, plus fields per role. See concept-4 typed-handover in
-[fundamental-concepts.md](fundamental-concepts.md#concept-4).
+`notes_for_next_agent`, plus fields per role. See software-factory-principle-4 typed-validated-results-handed-between-steps in
+[software-factory-fundamentals.md](software-factory-fundamentals.md#software-factory-principle-4).
 </details>
 
 ### question-9 · Why can structure metrics be gamed, and what protects against it?

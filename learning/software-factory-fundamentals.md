@@ -1,4 +1,4 @@
-# Fundamental concepts
+# Software factory fundamentals
 
 How a software factory works, explained with the pieces this project uses.
 Related: [lessons-learned.md](lessons-learned.md) · [curriculum.md](curriculum.md) · [self-check-questions.md](self-check-questions.md)
@@ -22,21 +22,21 @@ the application (here: the mapper) ──► acceptance tests + application metr
 - The factory code decides the **order of steps** and checks every result.
 - Agents do the creative work inside one step and hand back a typed result.
 
-## The nine factory concepts
+## The nine software factory principles
 
 Always refer to them by id and name, never by number alone.
 
 | Id | Name | Meaning | Where we saw it |
 |---|---|---|---|
-| <a id="concept-1"></a>concept-1 | code-owns-the-loop | Code decides the order of steps; an agent does one bounded step | SSSF's `adw_prompt.py` printed "01 request → 02 prompt"; the agent did only step 02 |
-| <a id="concept-2"></a>concept-2 | known-commands-are-code | Commands with a known answer (run tests, lint) are run by code, not asked of an agent | SSSF's `adw_quality.py` runs lint, typecheck and build as code |
-| <a id="concept-3"></a>concept-3 | failed-by-default | Every step counts as failed until proven otherwise; the run needs a separate acceptance verdict | the envelope must say `success`; acceptance tests decide the run |
-| <a id="concept-4"></a>concept-4 | typed-handover | Steps hand over typed, validated results (envelopes), never a loose conversation | `envelope.json` with status, summary, artifacts, notes for the next agent |
-| <a id="concept-5"></a>concept-5 | verify-claims | Checks verify what the agent claims, after the fact | SSSF's reviewer judges the code on disk, never the builder's summary |
-| <a id="concept-6"></a>concept-6 | correct-in-same-session | On failure, send a correction into the same agent session instead of starting over | Pi's `--session-id` continues an existing session |
-| <a id="concept-7"></a>concept-7 | enforced-boundaries | Where agents may write is enforced in code, with rollback | SSSF roster `writes: []` for the scout; the mapper's "Where you may write" |
-| <a id="concept-8"></a>concept-8 | agent-composition | An agent is model + harness + tools + prompt; the model is chosen per role | step 1 test call versus the SSSF demo scout |
-| <a id="concept-9"></a>concept-9 | record-while-running | Every event is written to the run record while the run happens | `just sessions`, and `events.jsonl` per run |
+| <a id="software-factory-principle-1"></a>software-factory-principle-1 | deterministic-code-owns-the-workflow-loop | Code decides the order of steps; an agent does one bounded step | SSSF's `adw_prompt.py` printed "01 request → 02 prompt"; the agent did only step 02 |
+| <a id="software-factory-principle-2"></a>software-factory-principle-2 | known-commands-run-as-code-not-as-agent-work | Commands with a known answer (run tests, lint) are run by code, not asked of an agent | SSSF's `adw_quality.py` runs lint, typecheck and build as code |
+| <a id="software-factory-principle-3"></a>software-factory-principle-3 | every-step-fails-until-proven-and-runs-need-separate-acceptance | Every step counts as failed until proven otherwise; the run needs a separate acceptance verdict | the envelope must say `success`; acceptance tests decide the run |
+| <a id="software-factory-principle-4"></a>software-factory-principle-4 | typed-validated-results-handed-between-steps | Steps hand over typed, validated results (envelopes), never a loose conversation | `envelope.json` with status, summary, artifacts, notes for the next agent |
+| <a id="software-factory-principle-5"></a>software-factory-principle-5 | agent-claims-verified-by-checks-after-the-fact | Checks verify what the agent claims, after the fact | SSSF's reviewer judges the code on disk, never the builder's summary |
+| <a id="software-factory-principle-6"></a>software-factory-principle-6 | failures-corrected-inside-the-same-agent-session | On failure, send a correction into the same agent session instead of starting over | Pi's `--session-id` continues an existing session |
+| <a id="software-factory-principle-7"></a>software-factory-principle-7 | agent-write-boundaries-enforced-by-code-with-rollback | Where agents may write is enforced in code, with rollback | SSSF roster `writes: []` for the scout; the mapper's "Where you may write" |
+| <a id="software-factory-principle-8"></a>software-factory-principle-8 | agent-composed-of-model-harness-tools-and-prompt | An agent is model + harness + tools + prompt; the model is chosen per role | step 1 test call versus the SSSF demo scout |
+| <a id="software-factory-principle-9"></a>software-factory-principle-9 | every-run-event-recorded-while-it-happens | Every event is written to the run record while the run happens | `just sessions`, and `events.jsonl` per run |
 
 ## Agents, models and cost
 
@@ -112,6 +112,18 @@ Always refer to them by id and name, never by number alone.
   A `.drawio` file can be read exactly without AI; a `.png` is only pixels and would need a vision model.
 - **Schema**: the learning-science term: a network of concepts and open questions in a learner's mind.
   In the app it is the concept graph, with node types concept and question.
+- **Learning schema vocabulary** (Joseph Novak's concept mapping, fitting Justin Sung's schema):
+
+| Id | Meaning | In the diagram |
+|---|---|---|
+| learning-schema-concept | one idea with a name and an optional definition | a box |
+| learning-schema-linking-phrase | the words that say how two concepts relate, such as "performs" | the label on an arrow |
+| learning-schema-proposition | concept, linking phrase, concept, read as one sentence that can be true or false: "Tokenizer performs Tokenization" | an arrow with its two ends |
+| learning-schema-question | something not understood yet, attached where it belongs | a box ending with "?" |
+| learning-schema-chunk | a group of concepts and propositions the mind handles as one unit | (not in v0) |
+| learning-schema-cross-link | a proposition joining two different chunks; a sign of integrated understanding | (not in v0) |
+
+  Size order: concept < proposition < chunk < schema.
 - `needs.md` (business needs), `command-line-contract.md` (commands and transformation rules),
   `application-metrics.md` (yes/no questions about the schema), `backlog.md` (deferred ideas).
 

@@ -1,7 +1,7 @@
 # Lessons learned and mistakes to avoid
 
 What this project taught about the software factory pattern, from real events.
-Concept ids refer to [fundamental-concepts.md](fundamental-concepts.md#the-nine-factory-concepts).
+Principle ids refer to [software-factory-fundamentals.md](software-factory-fundamentals.md#the-nine-software-factory-principles).
 
 ## Lessons
 
@@ -10,20 +10,20 @@ Concept ids refer to [fundamental-concepts.md](fundamental-concepts.md#the-nine-
   cost 31,191 and 93,551 tokens. Its prompt was only about 1,800 tokens; the rest came from 8–10 turns,
   each re-sending all earlier tool results. One large file read added about 9,500 tokens to every later turn.
 - **Principle**: cost ≈ turns × context size. What the agent reads, and how many turns it takes, drives cost.
-- **Apply it**: give agents narrow tasks and small inputs; watch turns and tokens in the run record. (concept-8 agent-composition)
+- **Apply it**: give agents narrow tasks and small inputs; watch turns and tokens in the run record. (software-factory-principle-8 agent-composed-of-model-harness-tools-and-prompt)
 
 ### <a id="lesson-2"></a>lesson-2 · Code owns the loop
 - **What happened**: in the demo, SSSF's Python script printed "01 request → 02 prompt → parse its envelope".
   The script decided the steps; the agent only did step 02 and returned an envelope.
 - **Principle**: deterministic code orders the steps and checks results; agents fill one bounded step.
-- **Apply it**: when building my-factory, write the sequence as code first, then plug agents into it. (concept-1 code-owns-the-loop, concept-4 typed-handover)
+- **Apply it**: when building my-factory, write the sequence as code first, then plug agents into it. (software-factory-principle-1 deterministic-code-owns-the-workflow-loop, software-factory-principle-4 typed-validated-results-handed-between-steps)
 
 ### <a id="lesson-3"></a>lesson-3 · Attribute every failure: factory or model?
 - **What happened**: demo run `5c0d84f8` failed with 0 tokens. The model was never called; the factory code
   hit a missing settings file first.
 - **Principle**: zero tokens means the failure happened before the agent (factory code or setup).
   Many tokens and a bad result point at the model, the prompt or the input.
-- **Apply it**: read tokens and status together before deciding what to fix. (concept-3 failed-by-default, concept-5 verify-claims)
+- **Apply it**: read tokens and status together before deciding what to fix. (software-factory-principle-3 every-step-fails-until-proven-and-runs-need-separate-acceptance, software-factory-principle-5 agent-claims-verified-by-checks-after-the-fact)
 
 ### <a id="lesson-4"></a>lesson-4 · Debug in five moves
 - **What happened**: the error named `~/.pi/agent/models.json`. Searching SSSF's code showed why it reads the file
@@ -89,7 +89,7 @@ Concept ids refer to [fundamental-concepts.md](fundamental-concepts.md#the-nine-
 | <a id="mistake-6"></a>mistake-6 | Specs that prescribe the method | "faithful copy" ruled out adding knowledge | State outcomes, guardrails and budgets |
 | <a id="mistake-7"></a>mistake-7 | Treating example numbers as quality | "53 lines, 49 cards" for one fixture | Numbers check one example; quality is general yes/no or scale properties |
 | <a id="mistake-8"></a>mistake-8 | Bundled list items | 5 backlog lines hid 18 metrics | One item per line |
-| <a id="mistake-9"></a>mistake-9 | Vague references | "concept 9", "the 7 metrics" | Always id plus name: concept-9 record-while-running |
+| <a id="mistake-9"></a>mistake-9 | Vague references | "concept 9", "the 7 metrics" | Always id plus name: software-factory-principle-9 every-run-event-recorded-while-it-happens |
 | <a id="mistake-10"></a>mistake-10 | Following installer defaults blindly | SSSF suggested copying an environment file and pasting a key | Check whether the step is needed (Pi already had the key) and where the secret would end up |
 | <a id="mistake-11"></a>mistake-11 | Secrets without a guard | `.env` was not ignored before keys were created | Ignore secret files before creating any key; never paste keys into chats or files |
 | <a id="mistake-12"></a>mistake-12 | Formatted text without a reading rule | draw.io stored labels as HTML (`<b>…<br>`) | Contract rule 7: formatting ignored, a line break counts as a new line |

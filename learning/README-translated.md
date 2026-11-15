@@ -4,7 +4,7 @@ Wybór i tłumaczenie najważniejszych idei z README autora SSSF ([README w wers
 lokalnie: `reference/sssf/README.md`),
 ułożone pod jeden cel: zbudować w głowie mapę tego, jak działa fabryka oprogramowania.
 Każda sekcja ma trzy części: **idea**, **co już widziałeś** w swoim projekcie, **co to znaczy dla my-factory**.
-Pojęcia oznaczone `concept-N nazwa` są opisane w [fundamental-concepts.md](fundamental-concepts.md#the-nine-factory-concepts).
+Zasady fabryki oprogramowania oznaczone `software-factory-principle-N nazwa` są opisane w [software-factory-fundamentals.md](software-factory-fundamentals.md#the-nine-software-factory-principles).
 
 ---
 
@@ -17,7 +17,7 @@ Pojęcia oznaczone `concept-N nazwa` są opisane w [fundamental-concepts.md](fun
 - **Co już widziałeś**: w kroku 2 skrypt `adws/adw_prompt.py` wypisał „01 request → 02 prompt”.
   To kod ustalił kroki; agent zrobił tylko krok 02.
 - **Dla my-factory**: najpierw piszesz sekwencję kroków jako kod, dopiero potem wpinasz w nią agentów.
-  (concept-1 code-owns-the-loop)
+  (software-factory-principle-1 deterministic-code-owns-the-workflow-loop)
 
 ## <a id="readme-2"></a>readme-2 · Po co to wszystko: problem jednego wielkiego agenta
 
@@ -45,7 +45,7 @@ agent tylko za pracę w jednej fazie. Z tej jednej decyzji wynika cała reszta.
 - Dlatego SSSF **nie ma agenta-testera**: uruchomienie testów to faza typu `code`.
 - Gdy kod zawiedzie, porażka wraca do agenta-budowniczego tymi samymi drzwiami, co raport agenta.
 - Rachunek płacisz nie przy pierwszym, tylko przy setnym i tysięcznym uruchomieniu.
-  (concept-2 known-commands-are-code)
+  (software-factory-principle-2 known-commands-run-as-code-not-as-agent-work)
 
 ## <a id="readme-5"></a>readme-5 · Gdzie co mieszka
 
@@ -66,11 +66,11 @@ agent tylko za pracę w jednej fazie. Z tej jednej decyzji wynika cała reszta.
 - Każdy agent ma swój „rdzeń czterech”: kontekst, model, prompt, narzędzia; do tego poziom myślenia (`thinking`)
   i listę miejsc, w których wolno mu pisać (`writes`).
 - Planiście dajesz mocny model, budowniczemu tani i szybki. Pytanie brzmi nie „który model jest najlepszy”,
-  tylko „który model pasuje do tej jednej fazy”. (concept-8 agent-composition)
+  tylko „który model pasuje do tej jednej fazy”. (software-factory-principle-8 agent-composed-of-model-harness-tools-and-prompt)
 - **`tools` to zdolności, `writes` to granica.** `bash` może uruchomić wszystko, `write` sięga każdej ścieżki.
   Dlatego „ten agent niczego nie zmienia” jest egzekwowane **w kodzie**: po każdym wywołaniu repozytorium jest
   porównywane ze stanem sprzed wywołania, nieuprawnione zmiany są cofane, a faza kończy się porażką.
-  (concept-7 enforced-boundaries)
+  (software-factory-principle-7 agent-write-boundaries-enforced-by-code-with-rollback)
 - **`protected_files`: żaden agent nie może edytować maszynerii, która go ocenia.**
   W Twoim projekcie to samo robią „Protected paths” w `AGENTS.md` mappera: testy i specyfikacje są nietykalne.
 
@@ -79,7 +79,7 @@ agent tylko za pracę w jednej fazie. Z tej jednej decyzji wynika cała reszta.
 - Każde uruchomienie to ciąg faz. Rodzaje: **engineer** (człowiek), **agent** (prompt na wejściu, typowany wynik na wyjściu,
   sprawdzony przez bramki) i **code** (deterministyczny krok, na przykład commit). Krok kodu nigdy nie jest ukryty w fazie agenta.
 - **Sukces trzeba zdobyć.** Każda faza domyślnie jest porażką. Dopiero czyste zakończenie, poprawna koperta
-  i zielone bramki zmieniają ją na sukces. (concept-3 failed-by-default)
+  i zielone bramki zmieniają ją na sukces. (software-factory-principle-3 every-step-fails-until-proven-and-runs-need-separate-acceptance)
 - **Drugie pytanie**: `run.finish(accepted=...)`. To, że wszystkie fazy przeszły, nie znaczy jeszcze,
   że uruchomienie jest do przyjęcia. Faza testów, która uruchomiła czerwony zestaw testów, wykonała swoją pracę bezbłędnie.
 - **Wzorzec w miniaturze**: budowniczy *proponuje* treść commita w swojej kopercie; *kod* decyduje, czy jej użyć,
@@ -90,20 +90,20 @@ agent tylko za pracę w jednej fazie. Z tej jednej decyzji wynika cała reszta.
 - **Koperta (envelope)**: agent ma dokładnie dwa kanały wyjścia: pliki w `context_handoff/` i końcowy JSON
   sprawdzany według zadeklarowanego typu (pola `status`, `summary`, `artifacts`, `notes_for_next_agent` plus pola roli).
   Kod zapisuje go jako `envelope.json` i wstrzykuje do promptu następnego agenta.
-  **Kontekst przechodzi przez kod, nie przez rozmowę.** (concept-4 typed-handover)
+  **Kontekst przechodzi przez kod, nie przez rozmowę.** (software-factory-principle-4 typed-validated-results-handed-between-steps)
 - **Co już widziałeś**: koperta z kroku 2 miała `status: success`, zdanie podsumowania i ścieżkę do pliku z ustaleniami.
 - **Bramki (gates)** sprawdzają **deklaracje po fakcie**, nie przewidywania: czy zadeklarowane pliki istnieją,
   czy nie są puste, czy JSON się parsuje, czy zmiany zgadzają się z deklaracją, czy testy przechodzą.
-  (concept-5 verify-claims)
+  (software-factory-principle-5 agent-claims-verified-by-checks-after-the-fact)
 - Gdy coś się nie zgadza, **nic nie startuje od nowa**: ta sama sesja agenta dostaje korektę, która dokładnie nazywa błąd,
-  a okno kontekstu zostaje. Korekta kosztuje jedną wiadomość; restart wyrzuca całą wiedzę. (concept-6 correct-in-same-session)
+  a okno kontekstu zostaje. Korekta kosztuje jedną wiadomość; restart wyrzuca całą wiedzę. (software-factory-principle-6 failures-corrected-inside-the-same-agent-session)
 - **Kontrakt wyjścia żyje w trzech miejscach**, które są jedną rzeczą: typ w `data_types.py`, przykład JSON w `user.md`
   agenta (sekcja `## Report`) i `output_type=` w miejscu wywołania. **Zmieniasz jedno, zmieniasz wszystkie trzy.**
 
 ## <a id="readme-9"></a>readme-9 · Ślad: wszystko zapisane w trakcie
 
 - Jedna droga danych: **agenci piszą do SQLite, czytelnicy czytają z SQLite**. Zdarzenia trafiają do bazy, gdy agent
-  jeszcze pracuje, więc wywołania narzędzi widać w trakcie, a nie na końcu. (concept-9 record-while-running)
+  jeszcze pracuje, więc wywołania narzędzi widać w trakcie, a nie na końcu. (software-factory-principle-9 every-run-event-recorded-while-it-happens)
 - Pliki (`raw_output.jsonl`, `envelope.json`, `agent_map.json`) to surowy zapis; baza to jego kopia do zapytań.
 - **Co już widziałeś**: `just sessions` pokazało identyfikator, status, prośbę, tokeny i koszt każdego uruchomienia.
   Pozostałe polecenia: `just phases <adw_id>`, `just tail <adw_id>`, `just procs <adw_id>`.
@@ -167,19 +167,19 @@ To jest praktycznie plan Twoich kroków 4 i 5 w roadmapie.
 - Startowy roster miesza trzech dostawców. Jeden klucz wystarczy, gdy wszyscy agenci dziedziczą model domyślny,
   co w demo zadziałało (Gemini Flash przez OpenRouter).
 
-## <a id="readme-16"></a>readme-16 · Dziewięć pojęć na mapie SSSF
+## <a id="readme-16"></a>readme-16 · Dziewięć zasad fabryki oprogramowania na mapie SSSF
 
-| Pojęcie | Gdzie w SSSF |
+| Zasada fabryki oprogramowania | Gdzie w SSSF |
 |---|---|
-| concept-1 code-owns-the-loop | skrypty `adws/adw_*.py` i ich fazy |
-| concept-2 known-commands-are-code | fazy typu `code`, `quality.py`, brak agenta-testera |
-| concept-3 failed-by-default | każda faza domyślnie `fail`; `run.finish(accepted=...)` |
-| concept-4 typed-handover | koperty, `data_types.py`, `context_handoff/` |
-| concept-5 verify-claims | bramki w `gates.py`, sprawdzane po fakcie |
-| concept-6 correct-in-same-session | korekty w tej samej sesji Pi (`--session-id`) |
-| concept-7 enforced-boundaries | `writes`, `protected_files`, porównanie repozytorium przed i po, cofnięcie zmian |
-| concept-8 agent-composition | roster: model, prompt, narzędzia, rozszerzenia na agenta |
-| concept-9 record-while-running | `sssf.db` i pliki w `adws/adw_data/sessions/` |
+| software-factory-principle-1 deterministic-code-owns-the-workflow-loop | skrypty `adws/adw_*.py` i ich fazy |
+| software-factory-principle-2 known-commands-run-as-code-not-as-agent-work | fazy typu `code`, `quality.py`, brak agenta-testera |
+| software-factory-principle-3 every-step-fails-until-proven-and-runs-need-separate-acceptance | każda faza domyślnie `fail`; `run.finish(accepted=...)` |
+| software-factory-principle-4 typed-validated-results-handed-between-steps | koperty, `data_types.py`, `context_handoff/` |
+| software-factory-principle-5 agent-claims-verified-by-checks-after-the-fact | bramki w `gates.py`, sprawdzane po fakcie |
+| software-factory-principle-6 failures-corrected-inside-the-same-agent-session | korekty w tej samej sesji Pi (`--session-id`) |
+| software-factory-principle-7 agent-write-boundaries-enforced-by-code-with-rollback | `writes`, `protected_files`, porównanie repozytorium przed i po, cofnięcie zmian |
+| software-factory-principle-8 agent-composed-of-model-harness-tools-and-prompt | roster: model, prompt, narzędzia, rozszerzenia na agenta |
+| software-factory-principle-9 every-run-event-recorded-while-it-happens | `sssf.db` i pliki w `adws/adw_data/sessions/` |
 
 ---
 

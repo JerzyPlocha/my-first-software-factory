@@ -11,7 +11,7 @@ Needs: [needs.md](needs.md). Metrics: [application-metrics.md](application-metri
   and stores it as the concept graph in the datastore at <path>.
 - Prints the stored schema as a list, one line per item, in any order:
   concept<TAB>{name}, relationship<TAB>{source} -> {target}<TAB>{type}, question<TAB>{text}<TAB>{concept}
-- If any arrow is not connected at both ends, the import fails and nothing is stored.
+- Anything the rules below cannot map is ignored without a message, for example an arrow not connected at both ends.
 
 ## answer-metric-questions
     information-to-knowledge-schema-mapper answer-metric-questions --datastore-path <path>
@@ -38,8 +38,7 @@ by these rules:
 2. A concept's line 1 is its name; further lines, joined by spaces, are its definition, which may be empty.
 3. An arrow between a question and a concept attaches the question to that concept.
 4. An arrow from one concept to another is a relationship. Its label is the type and may be empty.
-5. Every arrow must be connected at both ends.
+5. An arrow not connected at both ends is ignored.
 6. Only the first page of the diagram is read; further pages are free for notes.
 7. Text formatting such as bold is ignored; a line break counts as a new line.
-8. The app never removes or changes what the learner drew. It may add to the schema,
-   for example a missing definition, relationship type, relationship or question.
+8. The app stores what it can map, exactly as drawn, and adds nothing of its own.
