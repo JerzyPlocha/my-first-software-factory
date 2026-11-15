@@ -1,0 +1,24 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="loose-arrow" name="Schema">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="rain" value="Rain&#xa;Water falling from clouds." style="rounded=1;html=0;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="wet-ground" value="Wet ground&#xa;Ground covered with water." style="rounded=1;html=0;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="320" y="40" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="causes" value="causes" style="html=0;endArrow=classic;" edge="1" parent="1" source="rain" target="wet-ground">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="loose" value="leads-to" style="html=0;endArrow=classic;" edge="1" parent="1" source="wet-ground">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="65" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

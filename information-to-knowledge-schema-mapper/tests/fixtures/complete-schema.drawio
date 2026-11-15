@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="complete-schema" name="Schema">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tokenizer" value="Tokenizer&#xa;Splits text into tokens." style="rounded=1;html=0;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="token" value="Token&#xa;One piece of text." style="rounded=1;html=0;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="320" y="120" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="token-id" value="Token ID&#xa;A token's number in the vocabulary." style="rounded=1;html=0;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="600" y="120" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="question-subword" value="Why do LLMs prefer sub-word tokens?" style="rounded=1;html=0;dashed=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="produces" value="produces" style="html=0;endArrow=classic;" edge="1" parent="1" source="tokenizer" target="token">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="maps-to" value="maps-to" style="html=0;endArrow=classic;" edge="1" parent="1" source="token" target="token-id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attach-question" value="" style="html=0;endArrow=open;dashed=1;" edge="1" parent="1" source="question-subword" target="token">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

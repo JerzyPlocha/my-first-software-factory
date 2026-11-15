@@ -1,0 +1,13 @@
+[project]
+name = "information-to-knowledge-schema-mapper"
+version = "0.0.0"
+description = "Maps a draw.io diagram into a learning schema and answers yes/no questions about it."
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-bdd>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+bdd_features_base_dir = "specs/features"

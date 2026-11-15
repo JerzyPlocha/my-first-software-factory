@@ -1,0 +1,28 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="schema-with-gaps" name="Schema">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="vocabulary" value="Vocabulary&#xa;The set of tokens a tokenizer knows." style="rounded=1;html=0;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="token" value="Token" style="rounded=1;html=0;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="embedding" value="Embedding&#xa;A vector of numbers that captures meaning." style="rounded=1;html=0;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="600" y="40" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="attention" value="Attention&#xa;Combines information from other positions." style="rounded=1;html=0;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="360" y="200" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="contains" value="contains" style="html=0;endArrow=classic;" edge="1" parent="1" source="vocabulary" target="token">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="unnamed" value="" style="html=0;endArrow=classic;" edge="1" parent="1" source="token" target="embedding">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
