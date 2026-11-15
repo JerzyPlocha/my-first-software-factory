@@ -1,0 +1,34 @@
+# Decision log and journal
+
+Each decision with the options that were rejected and why. Rejected ideas live here, not in a backlog.
+Related: [lessons-learned.md](lessons-learned.md) · roadmap: [my-factory/docs/ROADMAP.md](../my-factory/docs/ROADMAP.md)
+
+## Decisions
+
+| Id | Date | Decision | Rejected options and why |
+|---|---|---|---|
+| <a id="decision-1"></a>decision-1 | 2026-11-09 | One git repository for the whole project (learning, my-factory, mapper); the old `.git` folders kept as backups outside | Three repositories: harder to review and merge together |
+| <a id="decision-2"></a>decision-2 | 2026-11-09 | Only Jurek commits, pushes, merges, tags; hooks and deny rules enforce it | Letting assistants commit: changes would land without his review |
+| <a id="decision-3"></a>decision-3 | 2026-11-09 | Remote model first, local model later (roadmap step 8) | Local first: slower start, weaker models for coding |
+| <a id="decision-4"></a>decision-4 | 2026-11-10 | Pi as the agent harness | Claude Code in non-interactive mode: SSSF's adapter for it is only a placeholder, and it is built around one provider |
+| <a id="decision-5"></a>decision-5 | 2026-11-12 | OpenRouter as provider, one key with prepaid credit and its own limit | Anthropic, Google or OpenAI directly: one provider only, or weaker spending limits; SSSF's default roster expects OpenRouter |
+| <a id="decision-6"></a>decision-6 | 2026-11-11 | Mapper input is a draw.io diagram | YAML written by hand (unreadable); Markdown notes (needs a separate UI); Miro (exports leave out connectors, API needs a token); PNG (needs a vision model) |
+| <a id="decision-7"></a>decision-7 | 2026-11-11 | Relationship types are free text; tags removed; questions are a node type | A fixed list of types (strict, unclear errors); tags (extra complexity for v0) |
+| <a id="decision-8"></a>decision-8 | 2026-11-11 | Two metric families: application metrics (answered by the app) and factory metrics (answered by the factory); all yes/no; no technical details such as SQLite | One mixed list; numeric scores before the first runs |
+| <a id="decision-9"></a>decision-9 | 2026-11-11 | Tag `mapper-v0-specification` marks the agreed v0 spec | Untagged history: no fixed input for repeatable runs |
+| <a id="decision-10"></a>decision-10 | 2026-11-13 | Only the first page of a diagram is read; text formatting is ignored | Reading every page (notes would pollute the schema) |
+| <a id="decision-11"></a>decision-11 | 2026-11-13 | Flashcards out of v0; `concepts-defined` replaces `cards-available` | Keeping flashcards: partly an anti-pattern for deep schemas |
+| <a id="decision-12"></a>decision-12 | 2026-11-13 | "Diagram" instead of "drawing" | "Drawing" suggests free pixels |
+| <a id="decision-13"></a>decision-13 | 2026-11-13 | AI ban lifted: the factory chooses any technique within budgets per import (proposed $0.10 and 2 minutes); the learner's content is never removed or changed; the app may add | Human deciding "AI or not": keeps the human in the loop on method |
+| <a id="decision-14"></a>decision-14 | 2026-11-13 | The human evaluates the app's output for now; an independent evaluator comes later (roadmap step 9) | Trusting structure metrics alone: they can be gamed |
+| <a id="decision-15"></a>decision-15 | proposed | Each factory run builds from a tagged spec into its own workspace, with its own run record | Building in the shared `information-to-knowledge-schema-mapper/src/`: runs overwrite each other |
+
+## Journal
+
+- **2026-11-08**: folders created; setup script `write.sh` filled the first files (including the "No LLM calls" line).
+- **2026-11-09**: one repository; root `.gitignore`; roadmap rewritten; `concept-reviewer` agent added; `just` installed.
+- **2026-11-10**: `gh` installed; first pull request opened; Pi explained and installed (1.5.2).
+- **2026-11-11**: mapper spec redesigned around draw.io; metrics in two families; links between specs; tag `mapper-v0-specification`.
+- **2026-11-12**: OpenRouter account and key; roadmap step 1 done (one call through Pi, $0.000414); nested exam project moved out.
+- **2026-11-13**: tokens-and-embeddings diagrams (original, v-3, story, combined); contract rules 6–8; flashcards out; AI ban lifted.
+- **2026-11-14**: roadmap step 2 done (SSSF demo, after the `models.json` fix); learning files written.

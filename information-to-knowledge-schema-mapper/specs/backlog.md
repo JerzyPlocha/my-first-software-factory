@@ -10,4 +10,8 @@
 - table or matrix or graph representation of schema (concepts with relationships)
 - flashcard deck (need 1.1.2.1), also as an Anki-importable file
 - printing each metric value (answer)
-- templates {how/why <concept-a> is related to <concept-b>} attached to a relationship
+
+## Schema
+- Template questions that help create question nodes where knowledge is missing (a good schema has
+  question-type nodes): "What is {concept}?" for a concept without a definition, "How does {source} relate
+  to {target}, and why?" for a relationship without a type
