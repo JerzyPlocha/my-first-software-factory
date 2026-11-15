@@ -1,7 +1,7 @@
 # Troubleshooting
 
 Problems met in this project: what they looked like, why they happened, and the fix.
-Related: [lessons-learned.md](lessons-learned.md) · [tips-and-shortcuts.md](tips-and-shortcuts.md)
+Learning files: [curriculum](curriculum.md) · [fundamentals](software-factory-fundamentals.md) · [lessons and mistakes](lessons-learned.md) · [decisions and journal](decision-log.md) · [setup and recipe](setup-guide.md) · [tips](tips-and-shortcuts.md) · [troubleshooting](troubleshooting.md) · [self-check](self-check-questions.md) · [SSSF README po polsku](README-translated.md)
 
 | Id | Symptom | Cause | Fix |
 |---|---|---|---|
@@ -18,3 +18,6 @@ Related: [lessons-learned.md](lessons-learned.md) · [tips-and-shortcuts.md](tip
 | <a id="problem-11"></a>problem-11 | `git init -b main` warns "re-init: ignored --initial-branch=main" | The repository already existed | Harmless; check the branch with `git branch --show-current` |
 | <a id="problem-12"></a>problem-12 | IntelliJ's commit box shows an old message, such as "Outlined ROADMAP.md draft" | A remembered message from the old repository | Overwrite it |
 | <a id="problem-13"></a>problem-13 | A generated diagram has an arrow running through an unrelated box | Straight lines between box centres cross other boxes | Move the arrow's start or end point, or route it around with waypoints; check with a layout script |
+| <a id="problem-14"></a>problem-14 | Claude Code says `No commands match "/sssf"` | The skill folder `.claude/skills/sssf/` isn't in the project, or it was copied after the session started; skills are read at session start | Copy the skill in, then start a new `claude` session in that folder ([setup-9](setup-guide.md#setup-9-3)) |
+| <a id="problem-15"></a>problem-15 | After switching back to `main`, files look reverted to an older version | The newer changes were merged on GitHub (for example through a pull request), but the local `main` hasn't pulled them yet | `git pull` on `main`; set aside uncommitted changes first with `git stash` if git refuses |
+| <a id="problem-16"></a>problem-16 | Claude Code refuses a command: "could not be checked for dangerous rm operations" | Its safety check can't parse commands with nested `$( … )` or complex quoting | Split the command into simpler ones |

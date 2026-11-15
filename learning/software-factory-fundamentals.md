@@ -1,7 +1,7 @@
 # Software factory fundamentals
 
 How a software factory works, explained with the pieces this project uses.
-Related: [lessons-learned.md](lessons-learned.md) · [curriculum.md](curriculum.md) · [self-check-questions.md](self-check-questions.md)
+Learning files: [curriculum](curriculum.md) · [fundamentals](software-factory-fundamentals.md) · [lessons and mistakes](lessons-learned.md) · [decisions and journal](decision-log.md) · [setup and recipe](setup-guide.md) · [tips](tips-and-shortcuts.md) · [troubleshooting](troubleshooting.md) · [self-check](self-check-questions.md) · [SSSF README po polsku](README-translated.md)
 
 ## The big picture
 
@@ -28,15 +28,15 @@ Always refer to them by id and name, never by number alone.
 
 | Id | Name | Meaning | Where we saw it |
 |---|---|---|---|
-| <a id="software-factory-principle-1"></a>software-factory-principle-1 | deterministic-code-owns-the-workflow-loop | Code decides the order of steps; an agent does one bounded step | SSSF's `adw_prompt.py` printed "01 request → 02 prompt"; the agent did only step 02 |
-| <a id="software-factory-principle-2"></a>software-factory-principle-2 | known-commands-run-as-code-not-as-agent-work | Commands with a known answer (run tests, lint) are run by code, not asked of an agent | SSSF's `adw_quality.py` runs lint, typecheck and build as code |
-| <a id="software-factory-principle-3"></a>software-factory-principle-3 | every-step-fails-until-proven-and-runs-need-separate-acceptance | Every step counts as failed until proven otherwise; the run needs a separate acceptance verdict | the envelope must say `success`; acceptance tests decide the run |
-| <a id="software-factory-principle-4"></a>software-factory-principle-4 | typed-validated-results-handed-between-steps | Steps hand over typed, validated results (envelopes), never a loose conversation | `envelope.json` with status, summary, artifacts, notes for the next agent |
-| <a id="software-factory-principle-5"></a>software-factory-principle-5 | agent-claims-verified-by-checks-after-the-fact | Checks verify what the agent claims, after the fact | SSSF's reviewer judges the code on disk, never the builder's summary |
-| <a id="software-factory-principle-6"></a>software-factory-principle-6 | failures-corrected-inside-the-same-agent-session | On failure, send a correction into the same agent session instead of starting over | Pi's `--session-id` continues an existing session |
-| <a id="software-factory-principle-7"></a>software-factory-principle-7 | agent-write-boundaries-enforced-by-code-with-rollback | Where agents may write is enforced in code, with rollback | SSSF roster `writes: []` for the scout; the mapper's "Where you may write" |
-| <a id="software-factory-principle-8"></a>software-factory-principle-8 | agent-composed-of-model-harness-tools-and-prompt | An agent is model + harness + tools + prompt; the model is chosen per role | step 1 test call versus the SSSF demo scout |
-| <a id="software-factory-principle-9"></a>software-factory-principle-9 | every-run-event-recorded-while-it-happens | Every event is written to the run record while the run happens | `just sessions`, and `events.jsonl` per run |
+| <a id="software-factory-principle-1"></a>software-factory-principle-1 | deterministic-code-owns-the-workflow-loop | Code decides the order of steps; an agent does one bounded step | SSSF's `adw_prompt.py` printed "01 request → 02 prompt"; the agent did only step 02; [lesson-2](lessons-learned.md#lesson-2), [readme-1](README-translated.md#readme-1) |
+| <a id="software-factory-principle-2"></a>software-factory-principle-2 | known-commands-run-as-code-not-as-agent-work | Commands with a known answer (run tests, lint) are run by code, not asked of an agent | SSSF's `adw_quality.py` runs lint, typecheck and build as code; [readme-4](README-translated.md#readme-4); in the workspace `quality.py` runs `uv run pytest -q` |
+| <a id="software-factory-principle-3"></a>software-factory-principle-3 | every-step-fails-until-proven-and-runs-need-separate-acceptance | Every step counts as failed until proven otherwise; the run needs a separate acceptance verdict | the envelope must say `success`; acceptance tests decide the run; [lesson-17](lessons-learned.md#lesson-17), [readme-7](README-translated.md#readme-7) |
+| <a id="software-factory-principle-4"></a>software-factory-principle-4 | typed-validated-results-handed-between-steps | Steps hand over typed, validated results (envelopes), never a loose conversation | `envelope.json` with status, summary, artifacts, notes for the next agent; [readme-8](README-translated.md#readme-8) |
+| <a id="software-factory-principle-5"></a>software-factory-principle-5 | agent-claims-verified-by-checks-after-the-fact | Checks verify what the agent claims, after the fact | SSSF's reviewer judges the code on disk, never the builder's summary; [lesson-16](lessons-learned.md#lesson-16) |
+| <a id="software-factory-principle-6"></a>software-factory-principle-6 | failures-corrected-inside-the-same-agent-session | On failure, send a correction into the same agent session instead of starting over | Pi's `--session-id` continues an existing session; [readme-8](README-translated.md#readme-8); not yet seen in a run (the tests passed first time) |
+| <a id="software-factory-principle-7"></a>software-factory-principle-7 | agent-write-boundaries-enforced-by-code-with-rollback | Where agents may write is enforced in code, with rollback | SSSF roster `writes: []` for the scout; the mapper's "Where you may write"; [lesson-15](lessons-learned.md#lesson-15): the planner narrowed to `specs/plans/` |
+| <a id="software-factory-principle-8"></a>software-factory-principle-8 | agent-composed-of-model-harness-tools-and-prompt | An agent is model + harness + tools + prompt; the model is chosen per role | step 1 test call versus the SSSF demo scout; [lesson-1](lessons-learned.md#lesson-1), [readme-6](README-translated.md#readme-6) |
+| <a id="software-factory-principle-9"></a>software-factory-principle-9 | every-run-event-recorded-while-it-happens | Every event is written to the run record while the run happens | `just sessions`, and `events.jsonl` per run; [readme-9](README-translated.md#readme-9), [tip-26](tips-and-shortcuts.md#tip-26) |
 
 ## Agents, models and cost
 
@@ -55,6 +55,8 @@ Always refer to them by id and name, never by number alone.
 | step 1 test call | Pi's default system prompt + one sentence | none | 1 | 456 | $0.0004 |
 | SSSF demo, "one-line summary" | SSSF scout prompt (about 1,800 tokens with tool descriptions) | ls, find, 4× read, write | 8 | 93,551 | $0.0355 |
 | SSSF demo, "list top-level directories" | same scout prompt | 5× ls, 2× bash, read, write | 10 | 31,191 | $0.0284 |
+| first factory run, planner (`adw_id 62f37260`) | SSSF planner prompt + the mapper spec | reads files, writes the plan | many | 529,214 | $0.2171 |
+| first factory run, builder | SSSF builder prompt + the plan | reads, writes, runs commands | many | 1,849,718 | $0.5216 |
 
   The prompt itself was small. Most tokens came from **tool results being re-sent on every turn**:
   one large file read in turn 3 of the summary run added about 9,500 tokens to every later turn.
@@ -95,7 +97,9 @@ Always refer to them by id and name, never by number alone.
 
 ## SSSF (Super Simple Software Factory)
 
-- The reference factory this project copies from, by IndyDevDan, MIT licence, pinned at commit `de31374`.
+- The factory this project uses as shipped ("vanilla", [lesson-14](lessons-learned.md#lesson-14)) and learns from,
+  by IndyDevDan, MIT licence, pinned at commit `de31374`. Its README in Polish: [README-translated.md](README-translated.md);
+  using it for a new application: [setup-9](setup-guide.md#setup-9).
 - **ADW (AI developer workflow)**: one Python script that chains phases, for example `adw_plan_build_test.py`.
 - **Roster**: `adws/adw_sssf_config/sssf.config.yaml`, listing each agent with its model, prompts, tools and allowed writes.
 - **Envelope**: SSSF's typed result that every agent must return: `status` (success or fail), `summary`,
@@ -167,4 +171,4 @@ Always refer to them by id and name, never by number alone.
 | schema | concepts and open questions as a connected whole (learning-science sense) |
 | skill | a packaged folder of instructions and files Claude Code can load |
 | turn | one answer of the model inside an agent run |
-| workspace | the folder a run builds the application in; one per run in the planned design |
+| workspace | the folder outside the project repository where a factory run builds the application, filled from a git tag: `~/dev/vanilla-software-factory` ([decision-15](decision-log.md#decision-15)) |

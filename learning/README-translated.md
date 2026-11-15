@@ -5,6 +5,7 @@ lokalnie: `reference/sssf/README.md`),
 ułożone pod jeden cel: zbudować w głowie mapę tego, jak działa fabryka oprogramowania.
 Każda sekcja ma trzy części: **idea**, **co już widziałeś** w swoim projekcie, **co to znaczy dla my-factory**.
 Zasady fabryki oprogramowania oznaczone `software-factory-principle-N nazwa` są opisane w [software-factory-fundamentals.md](software-factory-fundamentals.md#the-nine-software-factory-principles).
+Learning files: [curriculum](curriculum.md) · [fundamentals](software-factory-fundamentals.md) · [lessons and mistakes](lessons-learned.md) · [decisions and journal](decision-log.md) · [setup and recipe](setup-guide.md) · [tips](tips-and-shortcuts.md) · [troubleshooting](troubleshooting.md) · [self-check](self-check-questions.md) · [SSSF README po polsku](README-translated.md)
 
 ---
 
@@ -114,9 +115,9 @@ agent tylko za pracę w jednej fazie. Z tej jednej decyzji wynika cała reszta.
 | Workflow | Łańcuch | Kiedy |
 |---|---|---|
 | `adw_scout` | inżynier → scout | rozpoznanie tylko do odczytu (to uruchomiłeś w kroku 2) |
-| `adw_plan` | inżynier → planista | chcesz specyfikację przed kodem (Twój krok 4) |
+| `adw_plan` | inżynier → planista | chcesz tylko plan, jeszcze bez budowania |
 | `adw_build_test` | budowniczy → testy jako kod → ograniczona pętla poprawek | jest zestaw testów do spełnienia |
-| `adw_plan_build_test` | plan → budowa → testy → commit | **standardowy łańcuch** (Twój krok 5) |
+| `adw_plan_build_test` | plan → budowa → testy → commit | **standardowy łańcuch** (Twój krok 5; tak zbudowano mappera, [setup-9](setup-guide.md#setup-9-5)) |
 | `adw_simple_sdlc` | plan → budowa → testy → przegląd → dokumentacja | praca jest prawdziwa, a jej kształt nieoczywisty |
 
 - `--adw-id` łączy workflowy: drugi workflow z tym samym identyfikatorem wznawia okna kontekstu agentów
@@ -137,8 +138,8 @@ agent tylko za pracę w jednej fazie. Z tej jednej decyzji wynika cała reszta.
 - SSSF działa na **bieżącej gałęzi**. Nie ma gałęzi na każde uruchomienie, piaskownicy wokół agenta, kroku scalania,
   chmury ani fazy akceptacji przez człowieka.
 - Autor nazywa to „oczywistymi następnymi rzeczami do zbudowania”, pominiętymi, żeby rdzeń dało się przeczytać za jednym posiedzeniem.
-- **Dla Ciebie**: Twoja decyzja o osobnym workspace dla każdego uruchomienia ([decision-15](decision-log.md#decision-15))
-  to dokładnie ta brakująca część.
+- **Dla Ciebie**: Twoja decyzja o osobnym workspace poza repozytorium projektu ([decision-15](decision-log.md#decision-15))
+  to dokładnie ta brakująca część; w praktyce opisuje ją przepis [setup-9](setup-guide.md#setup-9-2).
 
 ## <a id="readme-13"></a>readme-13 · Kiedy to się opłaca
 
@@ -155,7 +156,7 @@ agent tylko za pracę w jednej fazie. Z tej jednej decyzji wynika cała reszta.
 5. Definicja „gotowe” w `adws/adw_modules/gates.py`: jedna bramka to jedna funkcja.
 6. Zdolności agentów (rozszerzenia Pi).
 
-To jest praktycznie plan Twoich kroków 4 i 5 w roadmapie.
+Punkty 1–3 to dokładnie dostosowania z [setup-9](setup-guide.md#setup-9-3), które zrobiłeś w kroku 4 roadmapy.
 
 ## <a id="readme-15"></a>readme-15 · Czym Twoja instalacja różni się od README
 
@@ -166,6 +167,9 @@ To jest praktycznie plan Twoich kroków 4 i 5 w roadmapie.
   ([problem-1](troubleshooting.md#problem-1)).
 - Startowy roster miesza trzech dostawców. Jeden klucz wystarczy, gdy wszyscy agenci dziedziczą model domyślny,
   co w demo zadziałało (Gemini Flash przez OpenRouter).
+- **Pułapka, której README nie opisuje**: własna lista `writes` agenta odblokowuje ścieżki z `protected_files`.
+  Planista z `writes: [specs/]` mógłby więc edytować Twoje scenariusze. Rozwiązanie: zawęzić go do `specs/plans/`
+  i zmienić jego prompty w tej samej edycji ([lesson-15](lessons-learned.md#lesson-15), [decision-20](decision-log.md#decision-20)).
 
 ## <a id="readme-16"></a>readme-16 · Dziewięć zasad fabryki oprogramowania na mapie SSSF
 

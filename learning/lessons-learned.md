@@ -2,6 +2,7 @@
 
 What this project taught about the software factory pattern, from real events.
 Principle ids refer to [software-factory-fundamentals.md](software-factory-fundamentals.md#the-nine-software-factory-principles).
+Learning files: [curriculum](curriculum.md) · [fundamentals](software-factory-fundamentals.md) · [lessons and mistakes](lessons-learned.md) · [decisions and journal](decision-log.md) · [setup and recipe](setup-guide.md) · [tips](tips-and-shortcuts.md) · [troubleshooting](troubleshooting.md) · [self-check](self-check-questions.md) · [SSSF README po polsku](README-translated.md)
 
 ## Lessons
 
@@ -47,6 +48,8 @@ Principle ids refer to [software-factory-fundamentals.md](software-factory-funda
   It was rewritten: the learner's content is never removed or changed; the app may add to it; any technique is
   allowed within a budget.
 - **Principle**: humans set what, how good and how much; the factory chooses how. That is where the leverage is.
+- **Later**: for v0 the "may add" part was narrowed to a mirror that adds nothing ([decision-16](decision-log.md#decision-16));
+  the technique stays free.
 
 ### <a id="lesson-8"></a>lesson-8 · Structure metrics can be gamed
 - Labelling every arrow "relates-to" and writing "A concept." as each definition turns every application metric
@@ -61,8 +64,10 @@ Principle ids refer to [software-factory-fundamentals.md](software-factory-funda
 - A `.drawio` file stores structure as data and can be read exactly; a `.png` would need a vision model.
 
 ### <a id="lesson-10"></a>lesson-10 · Repeatable runs need fixed input and separate output
-- Fixed, versioned input (the tag `mapper-v0-specification`), one fresh workspace per run, one run record per run.
+- Fixed, versioned input (the tag `fixed-spec-version-for-the-first-run`), a workspace outside the project repository
+  filled from that tag (`~/dev/vanilla-software-factory`, [decision-15](decision-log.md#decision-15)), one run record per run.
 - **Principle**: then any produced application can be measured again at any time, and runs can be compared.
+- **Apply it**: [setup-9](setup-guide.md#setup-9), steps 1 and 2.
 
 ### <a id="lesson-11"></a>lesson-11 · Prove the smallest end-to-end path first
 - Step 1 was one question with every extra switched off (`--no-tools`, `--no-context-files`, `--no-session`).
@@ -76,6 +81,38 @@ Principle ids refer to [software-factory-fundamentals.md](software-factory-funda
 ### <a id="lesson-13"></a>lesson-13 · Discuss, decide, implement, with precise references
 - Plan mode marked "discuss first". Labelled answers (`word-number`) and "Ad label" replies made every point traceable.
 - **Principle**: decisions get made faster when every statement can be pointed at exactly.
+
+### <a id="lesson-14"></a>lesson-14 · Use the factory as shipped before building your own
+- **What happened**: the roadmap first planned to write a custom factory. Running SSSF as shipped ("vanilla") built
+  the mapper in one run: $0.74, about 5 minutes ([journal, 2026-11-15](decision-log.md#journal), [decision-19](decision-log.md#decision-19)).
+- **Principle**: get a working result with the existing tool first; build your own only for what it truly lacks
+  (here: a workspace per run, [readme-12](README-translated.md#readme-12)).
+- **Apply it**: [setup-9](setup-guide.md#setup-9); your own factory stays for later ([curriculum task-2](curriculum.md#tasks-for-later)).
+
+### <a id="lesson-15"></a>lesson-15 · Protect the grader, and check what unlocks it
+- **What happened**: SSSF protects only its own machinery. After adding the mapper's tests and spec to
+  `protected_files`, the planner could still edit them: its own `writes: [specs/]` unlocks protected paths
+  (`permitted()` in `adws/adw_modules/permissions.py`). The fix needed three edits together: the protected list,
+  the planner's `writes: [specs/plans/]` and the planner's prompt ([decision-20](decision-log.md#decision-20)).
+- **Principle**: no agent may edit the machinery that grades it ([readme-6](README-translated.md#readme-6));
+  verify the rule in the code, not only in the configuration.
+  (software-factory-principle-7 agent-write-boundaries-enforced-by-code-with-rollback)
+
+### <a id="lesson-16"></a>lesson-16 · Verify the factory's claims yourself
+- **What happened**: the run reported success. Rerunning the tests (14 passed), confirming the protected files were
+  unchanged, and trying the mapper on a real diagram proved it, and also found an arrow without words
+  (Vocabulary → Token ID) in the learner's own diagram.
+- **Principle**: a green report is a claim; independent checks make it a fact. A gate that checks nothing
+  ("artifacts_exist 0 checked" in the build phase) proves nothing.
+  (software-factory-principle-5 agent-claims-verified-by-checks-after-the-fact)
+- **Apply it**: [setup-9](setup-guide.md#setup-9) step 6, [tip-25](tips-and-shortcuts.md#tip-25).
+
+### <a id="lesson-17"></a>lesson-17 · Tests are the steering wheel
+- **What happened**: with 4 clear failing scenarios and an `AGENTS.md`, the cheapest model built the mapper right
+  on the first try; the fix loop was never needed.
+- **Principle**: the quality of the spec and its tests matters more than the model. The human's time belongs in
+  the spec ([setup-9](setup-guide.md#setup-9), step 1).
+  (software-factory-principle-3 every-step-fails-until-proven-and-runs-need-separate-acceptance)
 
 ## Mistakes to avoid
 
@@ -94,3 +131,5 @@ Principle ids refer to [software-factory-fundamentals.md](software-factory-funda
 | <a id="mistake-11"></a>mistake-11 | Secrets without a guard | `.env` was not ignored before keys were created | Ignore secret files before creating any key; never paste keys into chats or files |
 | <a id="mistake-12"></a>mistake-12 | Formatted text without a reading rule | draw.io stored labels as HTML (`<b>…<br>`) | Contract rule 7: formatting ignored, a line break counts as a new line |
 | <a id="mistake-13"></a>mistake-13 | Defending an inherited default | the assistant argued for "no AI in v0" before anyone asked who chose it | Challenge defaults, including your assistant's |
+| <a id="mistake-14"></a>mistake-14 | Committing build leftovers | the factory's commit included `src/…egg-info/` (5 generated files) | Ignore `*.egg-info/` in the spec's `.gitignore` ([setup-9](setup-guide.md#setup-9-1)) |
+| <a id="mistake-15"></a>mistake-15 | Trusting a protected list without checking what unlocks it | the planner's `writes: [specs/]` would have let it edit the scenarios | Read the permission rule in code; narrow `writes` ([lesson-15](#lesson-15)) |

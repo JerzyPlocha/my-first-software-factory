@@ -1,7 +1,7 @@
 # Tips and shortcuts
 
 Practical moves that saved time in this project.
-Related: [troubleshooting.md](troubleshooting.md) · [setup-guide.md](setup-guide.md)
+Learning files: [curriculum](curriculum.md) · [fundamentals](software-factory-fundamentals.md) · [lessons and mistakes](lessons-learned.md) · [decisions and journal](decision-log.md) · [setup and recipe](setup-guide.md) · [tips](tips-and-shortcuts.md) · [troubleshooting](troubleshooting.md) · [self-check](self-check-questions.md) · [SSSF README po polsku](README-translated.md)
 
 ## Models and Pi
 
@@ -26,6 +26,17 @@ Related: [troubleshooting.md](troubleshooting.md) · [setup-guide.md](setup-guid
 
 - <a id="tip-9"></a>**tip-9 · Try SSSF safely**: install it into a scratch repo outside your project (`~/dev/sssf-demo`), never into the reference clone.
 - <a id="tip-10"></a>**tip-10 · See what happened**: `just sessions` lists runs with status, request, tokens and cost.
+
+## Factory runs
+
+- <a id="tip-24"></a>**tip-24 · Fill a workspace from a tag**: `git archive <tag> <folder> | tar -x -C <workspace> --strip-components=1`
+  copies the folder exactly as it was at the tag, ignoring later changes ([setup-9](setup-guide.md#setup-9-2)).
+- <a id="tip-25"></a>**tip-25 · Verify a run yourself**: rerun `uv run pytest -q` in the workspace, and confirm
+  `git diff --stat <starting point> HEAD -- <protected paths>` prints nothing ([lesson-16](lessons-learned.md#lesson-16)).
+- <a id="tip-26"></a>**tip-26 · Read one run in detail**: `just phases <adw_id>` lists its phases with status;
+  the plan the planner wrote is in `specs/plans/`.
+- <a id="tip-27"></a>**tip-27 · Use what the factory built**: inside the workspace, `uv run <command>` runs the built
+  application, for example `uv run information-to-knowledge-schema-mapper answer-metric-questions --datastore-path <path>`.
 
 ## Git and GitHub
 

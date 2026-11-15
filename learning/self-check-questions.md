@@ -1,7 +1,7 @@
 # Self-check questions
 
 Answer each question from memory first, in your own words. Only then open the answer.
-Related: [software-factory-fundamentals.md](software-factory-fundamentals.md) · [lessons-learned.md](lessons-learned.md)
+Learning files: [curriculum](curriculum.md) · [fundamentals](software-factory-fundamentals.md) · [lessons and mistakes](lessons-learned.md) · [decisions and journal](decision-log.md) · [setup and recipe](setup-guide.md) · [tips](tips-and-shortcuts.md) · [troubleshooting](troubleshooting.md) · [self-check](self-check-questions.md) · [SSSF README po polsku](README-translated.md)
 
 ### question-1 · Why did "reply with a one-line summary" cost three times as many tokens as "list the top-level directories"?
 <details><summary>Answer</summary>
@@ -95,4 +95,26 @@ when it gets full, the agent compresses and loses detail.
 
 `.drawio` stores boxes, arrows and labels as data, so they can be read exactly without AI. A `.png` is pixels;
 reading it needs a vision model, which is slower, costs money and makes mistakes.
+</details>
+
+### question-13 · What could have gone wrong if the planner had kept `writes: [specs/]`?
+<details><summary>Answer</summary>
+
+Its own write list unlocks protected paths, so it could have edited the scenarios in `specs/features/` and made the
+factory "pass" against a changed test. See [lesson-15](lessons-learned.md#lesson-15).
+</details>
+
+### question-14 · The build phase showed "artifacts_exist 0 checked". Why was the run still trustworthy?
+<details><summary>Answer</summary>
+
+That gate checked nothing, because the builder declared no files. The acceptance tests, run as code, were the real
+check, and rerunning them independently confirmed it. See [lesson-16](lessons-learned.md#lesson-16) and
+[lesson-17](lessons-learned.md#lesson-17).
+</details>
+
+### question-15 · Which of the six recipe steps is the human's real work, and why?
+<details><summary>Answer</summary>
+
+Step 1, the spec: `AGENTS.md`, the needs and the failing acceptance tests. Everything after it is about 20 minutes of
+routine. Tests steer the factory. See [setup-9](setup-guide.md#setup-9) and [lesson-17](lessons-learned.md#lesson-17).
 </details>
